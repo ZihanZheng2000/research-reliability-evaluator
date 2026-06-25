@@ -1,0 +1,9 @@
+kind,label,case_id,overall_score,claim_count,failure_count,source_reliability_score,evidence_faithfulness_score,reasoning_validity_score,question_alignment_score,completeness_balance_score,traceability_transparency_score
+ai,openai,deepresearch_bench_openai_51,71.66,240,733,64.0,63.48,67.58,66.0,100.0,77.75
+ai,gemini,deepresearch_bench_gemini_51,71.97,140,405,72.0,60.21,67.57,66.0,100.0,77.0
+ai,perplexity,deepresearch_bench_perplexity_51,73.86,56,170,72.0,65.71,75.71,66.0,92.0,77.86
+ai,grok,deepresearch_bench_grok_51,85.22,27,58,72.0,86.67,97.78,66.0,100.0,82.96
+human,World Bank,human_task51_worldbank_age_ready_cities,83.44,39,84,92.0,81.67,90.26,66.0,84.0,86.67
+human,Carnegie,human_task51_carnegie_aging_technology,86.92,484,643,92.0,80.7,96.16,66.0,100.0,88.1
+human,Nippon.com,human_task51_nippon_consumption_patterns,81.36,73,169,84.0,74.59,90.68,66.0,92.0,82.74
+human,AARP,human_task51_aarp_japan_arc,84.92,67,116,92.0,78.51,95.82,66.0,92.0,86.27

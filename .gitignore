@@ -1,0 +1,25 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+.streamlit/
+.tmp/
+
+# DeepResearch Bench generated artifacts are reproducible and large.
+data/input_reports/deepresearch_bench_*.md
+data/sources/deepresearch_bench_*/
+outputs/deepresearch_bench_*/
+data/input_reports/human_*.md
+data/sources/human_*/
+outputs/human_*/
+!outputs/batch/
+!outputs/batch/*.csv
+!outputs/batch/*.md
+!outputs/human_baselines/
+!outputs/human_baselines/*.csv
+!outputs/human_baselines/*.md

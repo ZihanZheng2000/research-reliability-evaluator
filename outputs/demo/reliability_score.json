@@ -1,0 +1,10 @@
+{
+  "overall_score": 57.7,
+  "source_reliability_score": 88.0,
+  "evidence_faithfulness_score": 2.0,
+  "reasoning_validity_score": 52.0,
+  "question_alignment_score": 92.0,
+  "completeness_balance_score": 84.0,
+  "traceability_transparency_score": 72.0,
+  "summary": "Overall reliability is 57.7/100 based on weighted dimension penalties."
+}

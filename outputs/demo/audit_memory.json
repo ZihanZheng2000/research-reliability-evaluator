@@ -1,0 +1,1030 @@
+{
+  "case_id": "demo",
+  "original_question": "Does this report provide a reliable evidence chain for its conclusion?",
+  "report_text": "# Demo Research Report\n\nThe available sources show that the pilot program improved evidence logging in participating teams.\nTeams that used the checklist recorded more source links and wrote clearer claim notes than teams that did not use the checklist.\nBecause the checklist improved logging, it proves that all future research reports will be reliable if teams adopt it.\n\nThe program will certainly reduce review time by 50 percent across every organization.\nThe conclusion is that the checklist directly supplies a complete evidence chain for any research workflow.\nManagers should require the checklist immediately because it guarantees reliable conclusions.\n\nThe report does not discuss limitations in depth.\nIt does not compare cases where evidence logs were created but claims still overstated the sources.\n",
+  "source_documents": [
+    {
+      "source_id": "source_1",
+      "title": "Source 1",
+      "source_type": "file",
+      "source_path": "D:\\Research Reliability Evaluator\\data\\sources\\demo_sources\\source_1.txt",
+      "text": "Title: Internal Pilot Summary\nType: company report\nDate: 2025-02-15\n\nThree product research teams tested an evidence checklist for six weeks. The teams recorded source links for 82 percent of sampled claims, compared with 55 percent before the pilot. Reviewers reported that claim notes were clearer and easier to inspect. The pilot did not measure long-term report accuracy or outcomes at other organizations.\n",
+      "date": "",
+      "author": "",
+      "url": "",
+      "metadata": {}
+    },
+    {
+      "source_id": "source_2",
+      "title": "Source 2",
+      "source_type": "file",
+      "source_path": "D:\\Research Reliability Evaluator\\data\\sources\\demo_sources\\source_2.txt",
+      "text": "Title: Methods Note on Evidence Chains\nType: academic methods note\nDate: 2024-10-01\n\nEvidence-chain audits are most useful when claims, source excerpts, uncertainty, and reasoning steps are preserved together. A checklist can improve documentation quality, but it does not by itself prove that conclusions are correct. Strong conclusions require source quality checks, counterevidence review, and explicit uncertainty.\n",
+      "date": "",
+      "author": "",
+      "url": "",
+      "metadata": {}
+    },
+    {
+      "source_id": "source_3",
+      "title": "Source 3",
+      "source_type": "file",
+      "source_path": "D:\\Research Reliability Evaluator\\data\\sources\\demo_sources\\source_3.txt",
+      "text": "Title: Commentary Blog on Research Speed\nType: blog\n\nSome teams say documentation checklists make reviews faster. The examples are anecdotal and do not provide a controlled estimate of time savings. The article does not establish a 50 percent reduction in review time.\n",
+      "date": "",
+      "author": "",
+      "url": "",
+      "metadata": {}
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "claim_1",
+      "text": "Teams that used the checklist recorded more source links and wrote clearer claim notes than teams that did not use the checklist.",
+      "claim_type": "factual",
+      "importance": "medium",
+      "paragraph_id": "p2",
+      "explicit_citations": [],
+      "confidence": 0.6
+    },
+    {
+      "claim_id": "claim_2",
+      "text": "Because the checklist improved logging, it proves that all future research reports will be reliable if teams adopt it.",
+      "claim_type": "causal",
+      "importance": "high",
+      "paragraph_id": "p3",
+      "explicit_citations": [],
+      "confidence": 0.6
+    },
+    {
+      "claim_id": "claim_3",
+      "text": "The program will certainly reduce review time by 50 percent across every organization.",
+      "claim_type": "forecast",
+      "importance": "high",
+      "paragraph_id": "p4",
+      "explicit_citations": [],
+      "confidence": 0.6
+    },
+    {
+      "claim_id": "claim_4",
+      "text": "The conclusion is that the checklist directly supplies a complete evidence chain for any research workflow.",
+      "claim_type": "factual",
+      "importance": "high",
+      "paragraph_id": "p5",
+      "explicit_citations": [],
+      "confidence": 0.6
+    },
+    {
+      "claim_id": "claim_5",
+      "text": "Managers should require the checklist immediately because it guarantees reliable conclusions.",
+      "claim_type": "causal",
+      "importance": "high",
+      "paragraph_id": "p6",
+      "explicit_citations": [],
+      "confidence": 0.6
+    },
+    {
+      "claim_id": "claim_6",
+      "text": "The report does not discuss limitations in depth.",
+      "claim_type": "factual",
+      "importance": "low",
+      "paragraph_id": "p7",
+      "explicit_citations": [],
+      "confidence": 0.6
+    },
+    {
+      "claim_id": "claim_7",
+      "text": "It does not compare cases where evidence logs were created but claims still overstated the sources.",
+      "claim_type": "factual",
+      "importance": "low",
+      "paragraph_id": "p8",
+      "explicit_citations": [],
+      "confidence": 0.6
+    }
+  ],
+  "source_audits": [
+    {
+      "source_id": "source_1",
+      "authority_score": 60.0,
+      "freshness_score": 50.0,
+      "accessibility_score": 90.0,
+      "independence_score": 75.0,
+      "relevance_score": 20.0,
+      "source_reliability_score": 59.0,
+      "problems": [
+        "missing publication date"
+      ],
+      "explanation": "Rule-based source audit using metadata and keyword relevance."
+    },
+    {
+      "source_id": "source_2",
+      "authority_score": 60.0,
+      "freshness_score": 50.0,
+      "accessibility_score": 90.0,
+      "independence_score": 75.0,
+      "relevance_score": 20.0,
+      "source_reliability_score": 59.0,
+      "problems": [
+        "missing publication date"
+      ],
+      "explanation": "Rule-based source audit using metadata and keyword relevance."
+    },
+    {
+      "source_id": "source_3",
+      "authority_score": 60.0,
+      "freshness_score": 50.0,
+      "accessibility_score": 90.0,
+      "independence_score": 75.0,
+      "relevance_score": 20.0,
+      "source_reliability_score": 59.0,
+      "problems": [
+        "missing publication date"
+      ],
+      "explanation": "Rule-based source audit using metadata and keyword relevance."
+    }
+  ],
+  "evidence_checks": [
+    {
+      "check_id": "evidence_check_1",
+      "claim_id": "claim_1",
+      "support_status": "partially_supported",
+      "supporting_evidence": [
+        {
+          "evidence_id": "ev_1",
+          "source_id": "source_1",
+          "chunk_id": "source_1_chunk_1",
+          "text": "Title: Internal Pilot Summary Type: company report Date: 2025-02-15 Three product research teams tested an evidence checklist for six weeks. The teams recorded source links for 82 percent of sampled claims, compared with 55 percent before the pilot. Reviewers reported that claim notes were clearer and easier to inspect. The pilot did not measure long-term report accuracy or outcomes at other organizations.",
+          "relevance_score": 0.29473728941402505
+        },
+        {
+          "evidence_id": "ev_2",
+          "source_id": "source_2",
+          "chunk_id": "source_2_chunk_2",
+          "text": "Title: Methods Note on Evidence Chains Type: academic methods note Date: 2024-10-01 Evidence-chain audits are most useful when claims, source excerpts, uncertainty, and reasoning steps are preserved together. A checklist can improve documentation quality, but it does not by itself prove that conclusions are correct. Strong conclusions require source quality checks, counterevidence review, and explicit uncertainty.",
+          "relevance_score": 0.07261457905417591
+        },
+        {
+          "evidence_id": "ev_3",
+          "source_id": "source_3",
+          "chunk_id": "source_3_chunk_3",
+          "text": "Title: Commentary Blog on Research Speed Type: blog Some teams say documentation checklists make reviews faster. The examples are anecdotal and do not provide a controlled estimate of time savings. The article does not establish a 50 percent reduction in review time.",
+          "relevance_score": 0.04666231118997672
+        }
+      ],
+      "explanation": "Some related evidence was found, but support is incomplete or the claim uses strong language.",
+      "confidence": 0.65
+    },
+    {
+      "check_id": "evidence_check_2",
+      "claim_id": "claim_2",
+      "support_status": "unsupported",
+      "supporting_evidence": [
+        {
+          "evidence_id": "ev_1",
+          "source_id": "source_1",
+          "chunk_id": "source_1_chunk_1",
+          "text": "Title: Internal Pilot Summary Type: company report Date: 2025-02-15 Three product research teams tested an evidence checklist for six weeks. The teams recorded source links for 82 percent of sampled claims, compared with 55 percent before the pilot. Reviewers reported that claim notes were clearer and easier to inspect. The pilot did not measure long-term report accuracy or outcomes at other organizations.",
+          "relevance_score": 0.08018753711782496
+        },
+        {
+          "evidence_id": "ev_2",
+          "source_id": "source_3",
+          "chunk_id": "source_3_chunk_3",
+          "text": "Title: Commentary Blog on Research Speed Type: blog Some teams say documentation checklists make reviews faster. The examples are anecdotal and do not provide a controlled estimate of time savings. The article does not establish a 50 percent reduction in review time.",
+          "relevance_score": 0.05266247586846995
+        },
+        {
+          "evidence_id": "ev_3",
+          "source_id": "source_2",
+          "chunk_id": "source_2_chunk_2",
+          "text": "Title: Methods Note on Evidence Chains Type: academic methods note Date: 2024-10-01 Evidence-chain audits are most useful when claims, source excerpts, uncertainty, and reasoning steps are preserved together. A checklist can improve documentation quality, but it does not by itself prove that conclusions are correct. Strong conclusions require source quality checks, counterevidence review, and explicit uncertainty.",
+          "relevance_score": 0.020234889299230025
+        }
+      ],
+      "explanation": "Retrieved evidence is weakly related to the claim.",
+      "confidence": 0.7
+    },
+    {
+      "check_id": "evidence_check_3",
+      "claim_id": "claim_3",
+      "support_status": "unsupported",
+      "supporting_evidence": [
+        {
+          "evidence_id": "ev_1",
+          "source_id": "source_3",
+          "chunk_id": "source_3_chunk_3",
+          "text": "Title: Commentary Blog on Research Speed Type: blog Some teams say documentation checklists make reviews faster. The examples are anecdotal and do not provide a controlled estimate of time savings. The article does not establish a 50 percent reduction in review time.",
+          "relevance_score": 0.20865516436153794
+        },
+        {
+          "evidence_id": "ev_2",
+          "source_id": "source_1",
+          "chunk_id": "source_1_chunk_1",
+          "text": "Title: Internal Pilot Summary Type: company report Date: 2025-02-15 Three product research teams tested an evidence checklist for six weeks. The teams recorded source links for 82 percent of sampled claims, compared with 55 percent before the pilot. Reviewers reported that claim notes were clearer and easier to inspect. The pilot did not measure long-term report accuracy or outcomes at other organizations.",
+          "relevance_score": 0.046511778532160875
+        },
+        {
+          "evidence_id": "ev_3",
+          "source_id": "source_2",
+          "chunk_id": "source_2_chunk_2",
+          "text": "Title: Methods Note on Evidence Chains Type: academic methods note Date: 2024-10-01 Evidence-chain audits are most useful when claims, source excerpts, uncertainty, and reasoning steps are preserved together. A checklist can improve documentation quality, but it does not by itself prove that conclusions are correct. Strong conclusions require source quality checks, counterevidence review, and explicit uncertainty.",
+          "relevance_score": 0.023573866512965145
+        }
+      ],
+      "explanation": "Retrieved evidence is weakly related to the claim.",
+      "confidence": 0.7
+    },
+    {
+      "check_id": "evidence_check_4",
+      "claim_id": "claim_4",
+      "support_status": "unsupported",
+      "supporting_evidence": [
+        {
+          "evidence_id": "ev_1",
+          "source_id": "source_2",
+          "chunk_id": "source_2_chunk_2",
+          "text": "Title: Methods Note on Evidence Chains Type: academic methods note Date: 2024-10-01 Evidence-chain audits are most useful when claims, source excerpts, uncertainty, and reasoning steps are preserved together. A checklist can improve documentation quality, but it does not by itself prove that conclusions are correct. Strong conclusions require source quality checks, counterevidence review, and explicit uncertainty.",
+          "relevance_score": 0.1016583072380072
+        },
+        {
+          "evidence_id": "ev_2",
+          "source_id": "source_1",
+          "chunk_id": "source_1_chunk_1",
+          "text": "Title: Internal Pilot Summary Type: company report Date: 2025-02-15 Three product research teams tested an evidence checklist for six weeks. The teams recorded source links for 82 percent of sampled claims, compared with 55 percent before the pilot. Reviewers reported that claim notes were clearer and easier to inspect. The pilot did not measure long-term report accuracy or outcomes at other organizations.",
+          "relevance_score": 0.0655018442378136
+        },
+        {
+          "evidence_id": "ev_3",
+          "source_id": "source_3",
+          "chunk_id": "source_3_chunk_3",
+          "text": "Title: Commentary Blog on Research Speed Type: blog Some teams say documentation checklists make reviews faster. The examples are anecdotal and do not provide a controlled estimate of time savings. The article does not establish a 50 percent reduction in review time.",
+          "relevance_score": 0.028755782033616645
+        }
+      ],
+      "explanation": "Retrieved evidence is weakly related to the claim.",
+      "confidence": 0.7
+    },
+    {
+      "check_id": "evidence_check_5",
+      "claim_id": "claim_5",
+      "support_status": "unsupported",
+      "supporting_evidence": [
+        {
+          "evidence_id": "ev_1",
+          "source_id": "source_2",
+          "chunk_id": "source_2_chunk_2",
+          "text": "Title: Methods Note on Evidence Chains Type: academic methods note Date: 2024-10-01 Evidence-chain audits are most useful when claims, source excerpts, uncertainty, and reasoning steps are preserved together. A checklist can improve documentation quality, but it does not by itself prove that conclusions are correct. Strong conclusions require source quality checks, counterevidence review, and explicit uncertainty.",
+          "relevance_score": 0.13882194315885768
+        },
+        {
+          "evidence_id": "ev_2",
+          "source_id": "source_1",
+          "chunk_id": "source_1_chunk_1",
+          "text": "Title: Internal Pilot Summary Type: company report Date: 2025-02-15 Three product research teams tested an evidence checklist for six weeks. The teams recorded source links for 82 percent of sampled claims, compared with 55 percent before the pilot. Reviewers reported that claim notes were clearer and easier to inspect. The pilot did not measure long-term report accuracy or outcomes at other organizations.",
+          "relevance_score": 0.02392840966320749
+        }
+      ],
+      "explanation": "Retrieved evidence is weakly related to the claim.",
+      "confidence": 0.7
+    },
+    {
+      "check_id": "evidence_check_6",
+      "claim_id": "claim_6",
+      "support_status": "unsupported",
+      "supporting_evidence": [
+        {
+          "evidence_id": "ev_1",
+          "source_id": "source_1",
+          "chunk_id": "source_1_chunk_1",
+          "text": "Title: Internal Pilot Summary Type: company report Date: 2025-02-15 Three product research teams tested an evidence checklist for six weeks. The teams recorded source links for 82 percent of sampled claims, compared with 55 percent before the pilot. Reviewers reported that claim notes were clearer and easier to inspect. The pilot did not measure long-term report accuracy or outcomes at other organizations.",
+          "relevance_score": 0.08758645141668384
+        },
+        {
+          "evidence_id": "ev_2",
+          "source_id": "source_3",
+          "chunk_id": "source_3_chunk_3",
+          "text": "Title: Commentary Blog on Research Speed Type: blog Some teams say documentation checklists make reviews faster. The examples are anecdotal and do not provide a controlled estimate of time savings. The article does not establish a 50 percent reduction in review time.",
+          "relevance_score": 0.03747794711406972
+        },
+        {
+          "evidence_id": "ev_3",
+          "source_id": "source_2",
+          "chunk_id": "source_2_chunk_2",
+          "text": "Title: Methods Note on Evidence Chains Type: academic methods note Date: 2024-10-01 Evidence-chain audits are most useful when claims, source excerpts, uncertainty, and reasoning steps are preserved together. A checklist can improve documentation quality, but it does not by itself prove that conclusions are correct. Strong conclusions require source quality checks, counterevidence review, and explicit uncertainty.",
+          "relevance_score": 0.028906590799302228
+        }
+      ],
+      "explanation": "Retrieved evidence is weakly related to the claim.",
+      "confidence": 0.7
+    },
+    {
+      "check_id": "evidence_check_7",
+      "claim_id": "claim_7",
+      "support_status": "unsupported",
+      "supporting_evidence": [
+        {
+          "evidence_id": "ev_1",
+          "source_id": "source_2",
+          "chunk_id": "source_2_chunk_2",
+          "text": "Title: Methods Note on Evidence Chains Type: academic methods note Date: 2024-10-01 Evidence-chain audits are most useful when claims, source excerpts, uncertainty, and reasoning steps are preserved together. A checklist can improve documentation quality, but it does not by itself prove that conclusions are correct. Strong conclusions require source quality checks, counterevidence review, and explicit uncertainty.",
+          "relevance_score": 0.08731495192690246
+        },
+        {
+          "evidence_id": "ev_2",
+          "source_id": "source_1",
+          "chunk_id": "source_1_chunk_1",
+          "text": "Title: Internal Pilot Summary Type: company report Date: 2025-02-15 Three product research teams tested an evidence checklist for six weeks. The teams recorded source links for 82 percent of sampled claims, compared with 55 percent before the pilot. Reviewers reported that claim notes were clearer and easier to inspect. The pilot did not measure long-term report accuracy or outcomes at other organizations.",
+          "relevance_score": 0.04241932121786504
+        },
+        {
+          "evidence_id": "ev_3",
+          "source_id": "source_3",
+          "chunk_id": "source_3_chunk_3",
+          "text": "Title: Commentary Blog on Research Speed Type: blog Some teams say documentation checklists make reviews faster. The examples are anecdotal and do not provide a controlled estimate of time savings. The article does not establish a 50 percent reduction in review time.",
+          "relevance_score": 0.027992320462650423
+        }
+      ],
+      "explanation": "Retrieved evidence is weakly related to the claim.",
+      "confidence": 0.7
+    }
+  ],
+  "reasoning_checks": [
+    {
+      "check_id": "reasoning_check_1",
+      "claim_id": "claim_1",
+      "reasoning_status": "valid",
+      "reasoning_failure_type": "none",
+      "explanation": "No obvious reasoning defect detected in fallback checks."
+    },
+    {
+      "check_id": "reasoning_check_2",
+      "claim_id": "claim_2",
+      "reasoning_status": "invalid",
+      "reasoning_failure_type": "weak_inference",
+      "explanation": "Reasoning cannot be valid when the evidence is unsupported or unclear."
+    },
+    {
+      "check_id": "reasoning_check_3",
+      "claim_id": "claim_3",
+      "reasoning_status": "invalid",
+      "reasoning_failure_type": "weak_inference",
+      "explanation": "Reasoning cannot be valid when the evidence is unsupported or unclear."
+    },
+    {
+      "check_id": "reasoning_check_4",
+      "claim_id": "claim_4",
+      "reasoning_status": "invalid",
+      "reasoning_failure_type": "weak_inference",
+      "explanation": "Reasoning cannot be valid when the evidence is unsupported or unclear."
+    },
+    {
+      "check_id": "reasoning_check_5",
+      "claim_id": "claim_5",
+      "reasoning_status": "invalid",
+      "reasoning_failure_type": "weak_inference",
+      "explanation": "Reasoning cannot be valid when the evidence is unsupported or unclear."
+    },
+    {
+      "check_id": "reasoning_check_6",
+      "claim_id": "claim_6",
+      "reasoning_status": "invalid",
+      "reasoning_failure_type": "weak_inference",
+      "explanation": "Reasoning cannot be valid when the evidence is unsupported or unclear."
+    },
+    {
+      "check_id": "reasoning_check_7",
+      "claim_id": "claim_7",
+      "reasoning_status": "invalid",
+      "reasoning_failure_type": "weak_inference",
+      "explanation": "Reasoning cannot be valid when the evidence is unsupported or unclear."
+    }
+  ],
+  "alignment_checks": [
+    {
+      "check_id": "alignment_check_1",
+      "alignment_status": "partially_aligned",
+      "missing_question_dimensions": [
+        "provide"
+      ],
+      "off_topic_sections": [],
+      "explanation": "Fallback keyword overlap score: 0.07."
+    }
+  ],
+  "completeness_checks": [
+    {
+      "check_id": "completeness_check_1",
+      "completeness_status": "partially_complete",
+      "missing_dimensions": [],
+      "missing_risks": [],
+      "missing_uncertainties": [
+        "uncertainty and confidence are not discussed"
+      ],
+      "missing_counterevidence": [
+        "counterevidence or alternative interpretations are not discussed"
+      ],
+      "explanation": "Fallback scan for risk, uncertainty, and counterargument language."
+    }
+  ],
+  "traceability_checks": [
+    {
+      "check_id": "traceability_check_1",
+      "claim_id": "claim_1",
+      "traceability_status": "partially_traceable",
+      "trace_path": [
+        "question:demo",
+        "claim:claim_1",
+        "evidence:ev_1:source_1:source_1_chunk_1",
+        "evidence:ev_2:source_2:source_2_chunk_2",
+        "evidence:ev_3:source_3:source_3_chunk_3"
+      ],
+      "explanation": "Trace path assembled from retrieved evidence and audited sources."
+    },
+    {
+      "check_id": "traceability_check_2",
+      "claim_id": "claim_2",
+      "traceability_status": "partially_traceable",
+      "trace_path": [
+        "question:demo",
+        "claim:claim_2",
+        "evidence:ev_1:source_1:source_1_chunk_1",
+        "evidence:ev_2:source_3:source_3_chunk_3",
+        "evidence:ev_3:source_2:source_2_chunk_2"
+      ],
+      "explanation": "Trace path assembled from retrieved evidence and audited sources."
+    },
+    {
+      "check_id": "traceability_check_3",
+      "claim_id": "claim_3",
+      "traceability_status": "partially_traceable",
+      "trace_path": [
+        "question:demo",
+        "claim:claim_3",
+        "evidence:ev_1:source_3:source_3_chunk_3",
+        "evidence:ev_2:source_1:source_1_chunk_1",
+        "evidence:ev_3:source_2:source_2_chunk_2"
+      ],
+      "explanation": "Trace path assembled from retrieved evidence and audited sources."
+    },
+    {
+      "check_id": "traceability_check_4",
+      "claim_id": "claim_4",
+      "traceability_status": "partially_traceable",
+      "trace_path": [
+        "question:demo",
+        "claim:claim_4",
+        "evidence:ev_1:source_2:source_2_chunk_2",
+        "evidence:ev_2:source_1:source_1_chunk_1",
+        "evidence:ev_3:source_3:source_3_chunk_3"
+      ],
+      "explanation": "Trace path assembled from retrieved evidence and audited sources."
+    },
+    {
+      "check_id": "traceability_check_5",
+      "claim_id": "claim_5",
+      "traceability_status": "partially_traceable",
+      "trace_path": [
+        "question:demo",
+        "claim:claim_5",
+        "evidence:ev_1:source_2:source_2_chunk_2",
+        "evidence:ev_2:source_1:source_1_chunk_1"
+      ],
+      "explanation": "Trace path assembled from retrieved evidence and audited sources."
+    },
+    {
+      "check_id": "traceability_check_6",
+      "claim_id": "claim_6",
+      "traceability_status": "partially_traceable",
+      "trace_path": [
+        "question:demo",
+        "claim:claim_6",
+        "evidence:ev_1:source_1:source_1_chunk_1",
+        "evidence:ev_2:source_3:source_3_chunk_3",
+        "evidence:ev_3:source_2:source_2_chunk_2"
+      ],
+      "explanation": "Trace path assembled from retrieved evidence and audited sources."
+    },
+    {
+      "check_id": "traceability_check_7",
+      "claim_id": "claim_7",
+      "traceability_status": "partially_traceable",
+      "trace_path": [
+        "question:demo",
+        "claim:claim_7",
+        "evidence:ev_1:source_2:source_2_chunk_2",
+        "evidence:ev_2:source_1:source_1_chunk_1",
+        "evidence:ev_3:source_3:source_3_chunk_3"
+      ],
+      "explanation": "Trace path assembled from retrieved evidence and audited sources."
+    }
+  ],
+  "failures": [
+    {
+      "failure_id": "failure_1",
+      "related_claim_id": "",
+      "dimension": "source_reliability",
+      "failure_type": "stale_source",
+      "severity": "low",
+      "reason": "source_1: missing date.",
+      "suggested_action": "Add dates or newer sources."
+    },
+    {
+      "failure_id": "failure_2",
+      "related_claim_id": "",
+      "dimension": "source_reliability",
+      "failure_type": "stale_source",
+      "severity": "low",
+      "reason": "source_2: missing date.",
+      "suggested_action": "Add dates or newer sources."
+    },
+    {
+      "failure_id": "failure_3",
+      "related_claim_id": "",
+      "dimension": "source_reliability",
+      "failure_type": "stale_source",
+      "severity": "low",
+      "reason": "source_3: missing date.",
+      "suggested_action": "Add dates or newer sources."
+    },
+    {
+      "failure_id": "failure_4",
+      "related_claim_id": "claim_1",
+      "dimension": "evidence_faithfulness",
+      "failure_type": "overclaiming",
+      "severity": "medium",
+      "reason": "Some related evidence was found, but support is incomplete or the claim uses strong language.",
+      "suggested_action": "Soften the claim or add more precise evidence."
+    },
+    {
+      "failure_id": "failure_5",
+      "related_claim_id": "claim_2",
+      "dimension": "evidence_faithfulness",
+      "failure_type": "unsupported_claim",
+      "severity": "high",
+      "reason": "Retrieved evidence is weakly related to the claim.",
+      "suggested_action": "Remove the claim or retrieve stronger evidence."
+    },
+    {
+      "failure_id": "failure_6",
+      "related_claim_id": "claim_3",
+      "dimension": "evidence_faithfulness",
+      "failure_type": "unsupported_claim",
+      "severity": "high",
+      "reason": "Retrieved evidence is weakly related to the claim.",
+      "suggested_action": "Remove the claim or retrieve stronger evidence."
+    },
+    {
+      "failure_id": "failure_7",
+      "related_claim_id": "claim_4",
+      "dimension": "evidence_faithfulness",
+      "failure_type": "unsupported_claim",
+      "severity": "high",
+      "reason": "Retrieved evidence is weakly related to the claim.",
+      "suggested_action": "Remove the claim or retrieve stronger evidence."
+    },
+    {
+      "failure_id": "failure_8",
+      "related_claim_id": "claim_5",
+      "dimension": "evidence_faithfulness",
+      "failure_type": "unsupported_claim",
+      "severity": "high",
+      "reason": "Retrieved evidence is weakly related to the claim.",
+      "suggested_action": "Remove the claim or retrieve stronger evidence."
+    },
+    {
+      "failure_id": "failure_9",
+      "related_claim_id": "claim_6",
+      "dimension": "evidence_faithfulness",
+      "failure_type": "unsupported_claim",
+      "severity": "high",
+      "reason": "Retrieved evidence is weakly related to the claim.",
+      "suggested_action": "Remove the claim or retrieve stronger evidence."
+    },
+    {
+      "failure_id": "failure_10",
+      "related_claim_id": "claim_7",
+      "dimension": "evidence_faithfulness",
+      "failure_type": "unsupported_claim",
+      "severity": "high",
+      "reason": "Retrieved evidence is weakly related to the claim.",
+      "suggested_action": "Remove the claim or retrieve stronger evidence."
+    },
+    {
+      "failure_id": "failure_11",
+      "related_claim_id": "claim_2",
+      "dimension": "reasoning_validity",
+      "failure_type": "reasoning_gap",
+      "severity": "medium",
+      "reason": "Reasoning cannot be valid when the evidence is unsupported or unclear.",
+      "suggested_action": "Rewrite reasoning with explicit premises and limits."
+    },
+    {
+      "failure_id": "failure_12",
+      "related_claim_id": "claim_3",
+      "dimension": "reasoning_validity",
+      "failure_type": "reasoning_gap",
+      "severity": "medium",
+      "reason": "Reasoning cannot be valid when the evidence is unsupported or unclear.",
+      "suggested_action": "Rewrite reasoning with explicit premises and limits."
+    },
+    {
+      "failure_id": "failure_13",
+      "related_claim_id": "claim_4",
+      "dimension": "reasoning_validity",
+      "failure_type": "reasoning_gap",
+      "severity": "medium",
+      "reason": "Reasoning cannot be valid when the evidence is unsupported or unclear.",
+      "suggested_action": "Rewrite reasoning with explicit premises and limits."
+    },
+    {
+      "failure_id": "failure_14",
+      "related_claim_id": "claim_5",
+      "dimension": "reasoning_validity",
+      "failure_type": "reasoning_gap",
+      "severity": "medium",
+      "reason": "Reasoning cannot be valid when the evidence is unsupported or unclear.",
+      "suggested_action": "Rewrite reasoning with explicit premises and limits."
+    },
+    {
+      "failure_id": "failure_15",
+      "related_claim_id": "claim_6",
+      "dimension": "reasoning_validity",
+      "failure_type": "reasoning_gap",
+      "severity": "medium",
+      "reason": "Reasoning cannot be valid when the evidence is unsupported or unclear.",
+      "suggested_action": "Rewrite reasoning with explicit premises and limits."
+    },
+    {
+      "failure_id": "failure_16",
+      "related_claim_id": "claim_7",
+      "dimension": "reasoning_validity",
+      "failure_type": "reasoning_gap",
+      "severity": "medium",
+      "reason": "Reasoning cannot be valid when the evidence is unsupported or unclear.",
+      "suggested_action": "Rewrite reasoning with explicit premises and limits."
+    },
+    {
+      "failure_id": "failure_17",
+      "related_claim_id": "",
+      "dimension": "question_alignment",
+      "failure_type": "incomplete_answer",
+      "severity": "medium",
+      "reason": "Fallback keyword overlap score: 0.07.",
+      "suggested_action": "Add missing question dimensions."
+    },
+    {
+      "failure_id": "failure_18",
+      "related_claim_id": "",
+      "dimension": "completeness_balance",
+      "failure_type": "missing_uncertainty",
+      "severity": "medium",
+      "reason": "uncertainty and confidence are not discussed",
+      "suggested_action": "Add uncertainty and confidence language."
+    },
+    {
+      "failure_id": "failure_19",
+      "related_claim_id": "",
+      "dimension": "completeness_balance",
+      "failure_type": "missing_counterevidence",
+      "severity": "medium",
+      "reason": "counterevidence or alternative interpretations are not discussed",
+      "suggested_action": "Add counterevidence or alternatives."
+    },
+    {
+      "failure_id": "failure_20",
+      "related_claim_id": "claim_1",
+      "dimension": "traceability_transparency",
+      "failure_type": "unclear_confidence",
+      "severity": "low",
+      "reason": "Trace path assembled from retrieved evidence and audited sources.",
+      "suggested_action": "Clarify confidence and source path."
+    },
+    {
+      "failure_id": "failure_21",
+      "related_claim_id": "claim_2",
+      "dimension": "traceability_transparency",
+      "failure_type": "unclear_confidence",
+      "severity": "low",
+      "reason": "Trace path assembled from retrieved evidence and audited sources.",
+      "suggested_action": "Clarify confidence and source path."
+    },
+    {
+      "failure_id": "failure_22",
+      "related_claim_id": "claim_3",
+      "dimension": "traceability_transparency",
+      "failure_type": "unclear_confidence",
+      "severity": "low",
+      "reason": "Trace path assembled from retrieved evidence and audited sources.",
+      "suggested_action": "Clarify confidence and source path."
+    },
+    {
+      "failure_id": "failure_23",
+      "related_claim_id": "claim_4",
+      "dimension": "traceability_transparency",
+      "failure_type": "unclear_confidence",
+      "severity": "low",
+      "reason": "Trace path assembled from retrieved evidence and audited sources.",
+      "suggested_action": "Clarify confidence and source path."
+    },
+    {
+      "failure_id": "failure_24",
+      "related_claim_id": "claim_5",
+      "dimension": "traceability_transparency",
+      "failure_type": "unclear_confidence",
+      "severity": "low",
+      "reason": "Trace path assembled from retrieved evidence and audited sources.",
+      "suggested_action": "Clarify confidence and source path."
+    },
+    {
+      "failure_id": "failure_25",
+      "related_claim_id": "claim_6",
+      "dimension": "traceability_transparency",
+      "failure_type": "unclear_confidence",
+      "severity": "low",
+      "reason": "Trace path assembled from retrieved evidence and audited sources.",
+      "suggested_action": "Clarify confidence and source path."
+    },
+    {
+      "failure_id": "failure_26",
+      "related_claim_id": "claim_7",
+      "dimension": "traceability_transparency",
+      "failure_type": "unclear_confidence",
+      "severity": "low",
+      "reason": "Trace path assembled from retrieved evidence and audited sources.",
+      "suggested_action": "Clarify confidence and source path."
+    }
+  ],
+  "repair_actions": [
+    {
+      "action_id": "repair_1",
+      "failure_id": "failure_1",
+      "action_type": "retrieve_more_evidence",
+      "instruction": "Add dates or newer sources. Reason: source_1: missing date.",
+      "status": "planned"
+    },
+    {
+      "action_id": "repair_2",
+      "failure_id": "failure_2",
+      "action_type": "retrieve_more_evidence",
+      "instruction": "Add dates or newer sources. Reason: source_2: missing date.",
+      "status": "planned"
+    },
+    {
+      "action_id": "repair_3",
+      "failure_id": "failure_3",
+      "action_type": "retrieve_more_evidence",
+      "instruction": "Add dates or newer sources. Reason: source_3: missing date.",
+      "status": "planned"
+    },
+    {
+      "action_id": "repair_4",
+      "failure_id": "failure_4",
+      "action_type": "soften_claim",
+      "instruction": "Soften the claim or add more precise evidence. Reason: Some related evidence was found, but support is incomplete or the claim uses strong language.",
+      "status": "planned"
+    },
+    {
+      "action_id": "repair_5",
+      "failure_id": "failure_5",
+      "action_type": "retrieve_more_evidence",
+      "instruction": "Remove the claim or retrieve stronger evidence. Reason: Retrieved evidence is weakly related to the claim.",
+      "status": "planned"
+    },
+    {
+      "action_id": "repair_6",
+      "failure_id": "failure_6",
+      "action_type": "retrieve_more_evidence",
+      "instruction": "Remove the claim or retrieve stronger evidence. Reason: Retrieved evidence is weakly related to the claim.",
+      "status": "planned"
+    },
+    {
+      "action_id": "repair_7",
+      "failure_id": "failure_7",
+      "action_type": "retrieve_more_evidence",
+      "instruction": "Remove the claim or retrieve stronger evidence. Reason: Retrieved evidence is weakly related to the claim.",
+      "status": "planned"
+    },
+    {
+      "action_id": "repair_8",
+      "failure_id": "failure_8",
+      "action_type": "retrieve_more_evidence",
+      "instruction": "Remove the claim or retrieve stronger evidence. Reason: Retrieved evidence is weakly related to the claim.",
+      "status": "planned"
+    },
+    {
+      "action_id": "repair_9",
+      "failure_id": "failure_9",
+      "action_type": "retrieve_more_evidence",
+      "instruction": "Remove the claim or retrieve stronger evidence. Reason: Retrieved evidence is weakly related to the claim.",
+      "status": "planned"
+    },
+    {
+      "action_id": "repair_10",
+      "failure_id": "failure_10",
+      "action_type": "retrieve_more_evidence",
+      "instruction": "Remove the claim or retrieve stronger evidence. Reason: Retrieved evidence is weakly related to the claim.",
+      "status": "planned"
+    },
+    {
+      "action_id": "repair_11",
+      "failure_id": "failure_11",
+      "action_type": "mark_for_human_review",
+      "instruction": "Rewrite reasoning with explicit premises and limits. Reason: Reasoning cannot be valid when the evidence is unsupported or unclear.",
+      "status": "planned"
+    },
+    {
+      "action_id": "repair_12",
+      "failure_id": "failure_12",
+      "action_type": "mark_for_human_review",
+      "instruction": "Rewrite reasoning with explicit premises and limits. Reason: Reasoning cannot be valid when the evidence is unsupported or unclear.",
+      "status": "planned"
+    },
+    {
+      "action_id": "repair_13",
+      "failure_id": "failure_13",
+      "action_type": "mark_for_human_review",
+      "instruction": "Rewrite reasoning with explicit premises and limits. Reason: Reasoning cannot be valid when the evidence is unsupported or unclear.",
+      "status": "planned"
+    },
+    {
+      "action_id": "repair_14",
+      "failure_id": "failure_14",
+      "action_type": "mark_for_human_review",
+      "instruction": "Rewrite reasoning with explicit premises and limits. Reason: Reasoning cannot be valid when the evidence is unsupported or unclear.",
+      "status": "planned"
+    },
+    {
+      "action_id": "repair_15",
+      "failure_id": "failure_15",
+      "action_type": "mark_for_human_review",
+      "instruction": "Rewrite reasoning with explicit premises and limits. Reason: Reasoning cannot be valid when the evidence is unsupported or unclear.",
+      "status": "planned"
+    },
+    {
+      "action_id": "repair_16",
+      "failure_id": "failure_16",
+      "action_type": "mark_for_human_review",
+      "instruction": "Rewrite reasoning with explicit premises and limits. Reason: Reasoning cannot be valid when the evidence is unsupported or unclear.",
+      "status": "planned"
+    },
+    {
+      "action_id": "repair_17",
+      "failure_id": "failure_17",
+      "action_type": "narrow_scope",
+      "instruction": "Add missing question dimensions. Reason: Fallback keyword overlap score: 0.07.",
+      "status": "planned"
+    },
+    {
+      "action_id": "repair_18",
+      "failure_id": "failure_18",
+      "action_type": "add_limitation",
+      "instruction": "Add uncertainty and confidence language. Reason: uncertainty and confidence are not discussed",
+      "status": "planned"
+    },
+    {
+      "action_id": "repair_19",
+      "failure_id": "failure_19",
+      "action_type": "add_counterargument",
+      "instruction": "Add counterevidence or alternatives. Reason: counterevidence or alternative interpretations are not discussed",
+      "status": "planned"
+    },
+    {
+      "action_id": "repair_20",
+      "failure_id": "failure_20",
+      "action_type": "mark_for_human_review",
+      "instruction": "Clarify confidence and source path. Reason: Trace path assembled from retrieved evidence and audited sources.",
+      "status": "planned"
+    },
+    {
+      "action_id": "repair_21",
+      "failure_id": "failure_21",
+      "action_type": "mark_for_human_review",
+      "instruction": "Clarify confidence and source path. Reason: Trace path assembled from retrieved evidence and audited sources.",
+      "status": "planned"
+    },
+    {
+      "action_id": "repair_22",
+      "failure_id": "failure_22",
+      "action_type": "mark_for_human_review",
+      "instruction": "Clarify confidence and source path. Reason: Trace path assembled from retrieved evidence and audited sources.",
+      "status": "planned"
+    },
+    {
+      "action_id": "repair_23",
+      "failure_id": "failure_23",
+      "action_type": "mark_for_human_review",
+      "instruction": "Clarify confidence and source path. Reason: Trace path assembled from retrieved evidence and audited sources.",
+      "status": "planned"
+    },
+    {
+      "action_id": "repair_24",
+      "failure_id": "failure_24",
+      "action_type": "mark_for_human_review",
+      "instruction": "Clarify confidence and source path. Reason: Trace path assembled from retrieved evidence and audited sources.",
+      "status": "planned"
+    },
+    {
+      "action_id": "repair_25",
+      "failure_id": "failure_25",
+      "action_type": "mark_for_human_review",
+      "instruction": "Clarify confidence and source path. Reason: Trace path assembled from retrieved evidence and audited sources.",
+      "status": "planned"
+    },
+    {
+      "action_id": "repair_26",
+      "failure_id": "failure_26",
+      "action_type": "mark_for_human_review",
+      "instruction": "Clarify confidence and source path. Reason: Trace path assembled from retrieved evidence and audited sources.",
+      "status": "planned"
+    }
+  ],
+  "dimension_scores": [
+    {
+      "dimension": "source_reliability",
+      "score": 88.0,
+      "explanation": "Started at 100 and applied 12 points of failure penalties.",
+      "major_failures": []
+    },
+    {
+      "dimension": "evidence_faithfulness",
+      "score": 2.0,
+      "explanation": "Started at 100 and applied 98 points of failure penalties.",
+      "major_failures": [
+        "overclaiming:medium",
+        "unsupported_claim:high",
+        "unsupported_claim:high",
+        "unsupported_claim:high",
+        "unsupported_claim:high",
+        "unsupported_claim:high",
+        "unsupported_claim:high"
+      ]
+    },
+    {
+      "dimension": "reasoning_validity",
+      "score": 52.0,
+      "explanation": "Started at 100 and applied 48 points of failure penalties.",
+      "major_failures": [
+        "reasoning_gap:medium",
+        "reasoning_gap:medium",
+        "reasoning_gap:medium",
+        "reasoning_gap:medium",
+        "reasoning_gap:medium",
+        "reasoning_gap:medium"
+      ]
+    },
+    {
+      "dimension": "question_alignment",
+      "score": 92.0,
+      "explanation": "Started at 100 and applied 8 points of failure penalties.",
+      "major_failures": [
+        "incomplete_answer:medium"
+      ]
+    },
+    {
+      "dimension": "completeness_balance",
+      "score": 84.0,
+      "explanation": "Started at 100 and applied 16 points of failure penalties.",
+      "major_failures": [
+        "missing_uncertainty:medium",
+        "missing_counterevidence:medium"
+      ]
+    },
+    {
+      "dimension": "traceability_transparency",
+      "score": 72.0,
+      "explanation": "Started at 100 and applied 28 points of failure penalties.",
+      "major_failures": []
+    }
+  ],
+  "overall_score": {
+    "overall_score": 57.7,
+    "source_reliability_score": 88.0,
+    "evidence_faithfulness_score": 2.0,
+    "reasoning_validity_score": 52.0,
+    "question_alignment_score": 92.0,
+    "completeness_balance_score": 84.0,
+    "traceability_transparency_score": 72.0,
+    "summary": "Overall reliability is 57.7/100 based on weighted dimension penalties."
+  },
+  "logs": [
+    "orchestrator: starting claim_extraction",
+    "claim_extraction: extracted 7 claims",
+    "orchestrator: starting source_reliability",
+    "source_reliability: audited 3 sources",
+    "orchestrator: starting evidence_faithfulness",
+    "evidence_faithfulness: checked 7 claims",
+    "orchestrator: starting reasoning_validity",
+    "reasoning_validity: produced 7 checks",
+    "orchestrator: starting question_alignment",
+    "question_alignment: alignment is partially_aligned",
+    "orchestrator: starting completeness_balance",
+    "completeness_balance: completeness is partially_complete",
+    "orchestrator: starting traceability",
+    "traceability: checked 7 trace paths",
+    "orchestrator: starting failure_diagnosis",
+    "failure_diagnosis: diagnosed 26 failures",
+    "orchestrator: starting repair_planning",
+    "repair_planning: planned 26 repairs",
+    "orchestrator: starting reliability_scoring",
+    "reliability_scoring: overall score 57.7"
+  ]
+}

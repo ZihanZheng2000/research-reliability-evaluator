@@ -1,0 +1,4 @@
+Title: Commentary Blog on Research Speed
+Type: blog
+
+Some teams say documentation checklists make reviews faster. The examples are anecdotal and do not provide a controlled estimate of time savings. The article does not establish a 50 percent reduction in review time.
