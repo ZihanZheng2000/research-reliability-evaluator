@@ -20,6 +20,11 @@ outputs/human_*/
 !outputs/batch/
 !outputs/batch/*.csv
 !outputs/batch/*.md
+outputs/batch/batch_summary.csv
 !outputs/human_baselines/
 !outputs/human_baselines/*.csv
 !outputs/human_baselines/*.md
+
+# Keep demo summaries visible, but hide verbose machine-readable intermediates.
+outputs/demo/*.json
+outputs/demo/*.jsonl

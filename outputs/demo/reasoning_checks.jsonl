@@ -1,7 +1,0 @@
-{"check_id": "reasoning_check_1", "claim_id": "claim_1", "reasoning_status": "valid", "reasoning_failure_type": "none", "explanation": "No obvious reasoning defect detected in fallback checks."}
-{"check_id": "reasoning_check_2", "claim_id": "claim_2", "reasoning_status": "invalid", "reasoning_failure_type": "weak_inference", "explanation": "Reasoning cannot be valid when the evidence is unsupported or unclear."}
-{"check_id": "reasoning_check_3", "claim_id": "claim_3", "reasoning_status": "invalid", "reasoning_failure_type": "weak_inference", "explanation": "Reasoning cannot be valid when the evidence is unsupported or unclear."}
-{"check_id": "reasoning_check_4", "claim_id": "claim_4", "reasoning_status": "invalid", "reasoning_failure_type": "weak_inference", "explanation": "Reasoning cannot be valid when the evidence is unsupported or unclear."}
-{"check_id": "reasoning_check_5", "claim_id": "claim_5", "reasoning_status": "invalid", "reasoning_failure_type": "weak_inference", "explanation": "Reasoning cannot be valid when the evidence is unsupported or unclear."}
-{"check_id": "reasoning_check_6", "claim_id": "claim_6", "reasoning_status": "invalid", "reasoning_failure_type": "weak_inference", "explanation": "Reasoning cannot be valid when the evidence is unsupported or unclear."}
-{"check_id": "reasoning_check_7", "claim_id": "claim_7", "reasoning_status": "invalid", "reasoning_failure_type": "weak_inference", "explanation": "Reasoning cannot be valid when the evidence is unsupported or unclear."}

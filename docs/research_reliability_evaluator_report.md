@@ -1,139 +1,128 @@
 # Research Reliability Evaluator Report
 
-## 摘要
+## Summary
 
-Research Reliability Evaluator 是一个面向 AI 生成研究报告的可靠性审计框架。它不生成原始报告，而是审计由 ChatGPT Deep Research、Gemini Deep Research、Perplexity Research、Grok Deeper Search 或人工作者生成的调研报告、综述报告、市场分析报告和政策/技术分析报告。
+Research Reliability Evaluator is a reliability-audit framework for AI-generated research reports. It does not generate reports. It audits reports produced by systems such as ChatGPT Deep Research, Gemini Deep Research, Perplexity Research, Grok Deeper Search, or human authors.
 
-项目的核心问题不是“AI 能否写出一篇报告”，而是：
+The core question is:
 
-> 这篇报告是否保留了从原始问题到来源、证据、主张、推理和结论的完整证据链？
+> Does this report preserve a complete evidence chain from the original question to sources, evidence, claims, reasoning, and conclusions?
 
-为此，系统实现了一个 **Subagent Audit Group with Shared Audit Memory**。每个 audit agent 都是一个确定性的 Python 类，通过 `run(memory)` 方法读取和写入同一个结构化审计记忆对象。所有中间结果都会保存到磁盘，包括 claim、source audit、evidence check、reasoning check、traceability path、failure diagnosis、repair plan 和 final score。
+The system implements a **Subagent Audit Group with Shared Audit Memory**. Each audit agent is a deterministic Python class with a `run(memory)` method. Agents do not coordinate through free-form conversation; they read from and write to the same structured `AuditMemory` object. Every intermediate artifact is persisted to disk, including claims, source audits, evidence checks, reasoning checks, traceability paths, failure diagnoses, repair plans, dimension scores, and the final reliability score.
 
-与只输出总分的 benchmark 不同，本项目强调 **可解释、可检查、可修复**。它不仅告诉用户报告得分是多少，还指出证据链在哪里断裂、哪类 failure 出现最多、哪些 claim 需要删除、软化、补充引用或人工复核。
+Unlike benchmark-only evaluation, this project emphasizes **inspectability, reproducibility, and repairability**. It does not only report a score; it identifies where the evidence chain breaks, which failure types are most common, and which claims should be removed, softened, cited, rewritten, or escalated for human review.
 
-## 图 1：方法架构
+## Figure 1: Method Architecture
 
 ![Subagent Audit Architecture](figures/subagent_audit_architecture.svg)
 
-## 1. 背景与动机
+## 1. Motivation
 
-Deep Research 类系统正在快速普及。它们可以围绕复杂问题生成长篇研究报告，覆盖市场、政策、技术、医学、教育、金融、学术综述等主题。但长报告的风险也更隐蔽：
+Deep Research systems can generate long research-style reports across markets, policy, technology, medicine, education, finance, and literature review tasks. These reports often look fluent and well cited, but their risks are harder to inspect than short answers:
 
-- 引用看起来很多，但不一定支持具体 claim。
-- 报告语言很自信，但可能存在 overclaiming。
-- 推理链条可能跳过中间步骤。
-- 结论可能偏离原始问题。
-- 关键风险、反证和不确定性可能缺失。
-- 读者很难手动追踪每个结论对应的证据来源。
+- A report may contain many citations without using them to support specific claims.
+- Confident wording may hide overclaiming or weak evidence.
+- Reasoning may skip necessary intermediate steps.
+- Conclusions may drift away from the original question.
+- Risks, counterevidence, and uncertainty may be missing.
+- Readers may not be able to trace conclusions back to source documents.
 
-因此，仅仅评估“报告是否流畅”或“模型是否回答了问题”是不够的。研究报告需要被当作一个可审计对象处理。
+For this reason, evaluating whether a report is fluent or broadly on topic is not enough. A research report should be treated as an auditable object.
 
-Research Reliability Evaluator 的目标是为 AI research reports 提供一个独立的审计层：
+Research Reliability Evaluator provides an independent audit layer:
 
 ```text
 Original Question -> Report -> Claims -> Evidence -> Sources -> Reasoning -> Failures -> Repairs -> Reliability Score
 ```
 
-## 2. 与已有工作的关系
+## 2. Relationship To Existing Work
 
-已有工作包括 DeepResearch Bench、ReportBench、FActScore、ALCE、RAGAS、ARES 等。这些工作非常重要，但侧重点不同。
+Existing work such as DeepResearch Bench, ReportBench, FActScore, ALCE, RAGAS, ARES, and related factuality or citation benchmarks is important. Much of it focuses on aggregate benchmarking, LLM-as-judge scoring, citation correctness, long-form factuality, or RAG answer faithfulness.
 
-典型已有方向包括：
+This project targets a complementary gap:
 
-- Deep Research agent 的整体 benchmark。
-- citation correctness 或 attribution 评价。
-- long-form factuality / atomic fact checking。
-- RAG answer faithfulness 评价。
-- LLM-as-judge aggregate scoring。
+> Can a user inspect why a research report is unreliable, where the evidence chain breaks, and how the report should be repaired?
 
-本项目补充的是另一个方向：
+The output is therefore not only a leaderboard score. It is a set of audit artifacts:
 
-> 用户能否检查一篇研究报告为什么不可靠，证据链在哪里断裂，以及应该如何修复？
+- claim-level audit records
+- source reliability checks
+- evidence support checks
+- reasoning validity checks
+- question-alignment and required-dimension checks
+- traceability paths
+- structured failure taxonomy
+- repair plan
+- dimension-level and overall reliability scores
 
-因此，本项目的输出不是单一 leaderboard 分数，而是一套完整 audit artifact：
+This makes the project closer to a **research report inspection layer** than a single benchmark evaluator.
 
-- `audit_memory.json`
-- `claims.jsonl`
-- `source_audit.jsonl`
-- `evidence_checks.jsonl`
-- `reasoning_checks.jsonl`
-- `alignment_checks.jsonl`
-- `completeness_checks.jsonl`
-- `traceability_checks.jsonl`
-- `failures.jsonl`
-- `repair_plan.jsonl`
-- `dimension_scores.json`
-- `reliability_score.json`
-- `audit_report.md`
-
-这使它更像一个 research report inspection layer，而不只是一个 benchmark evaluator。
-
-## 3. 核心设计
+## 3. System Design
 
 ### 3.1 Shared Audit Memory
 
-系统的中心对象是 `AuditMemory`。它保存完整审计状态：
+`AuditMemory` is the central state object. It stores:
 
-- 原始问题
-- 报告文本
+- the original question
+- the report text
 - source documents
 - extracted claims
-- source reliability audits
-- evidence faithfulness checks
-- reasoning validity checks
-- question alignment checks
+- source audits
+- evidence checks
+- reasoning checks
+- question-alignment checks
 - completeness and balance checks
 - traceability checks
 - diagnosed failures
 - repair actions
 - dimension scores
-- overall score
-- logs
+- the final reliability score
 
-这种设计的优势是：
+This design makes the pipeline:
 
-1. **可检查**：每一步都能单独打开 JSON/JSONL 文件检查。
-2. **可复现**：同样输入可以得到同样的 fallback 审计过程。
-3. **可扩展**：后续可以替换 retrieval、source downloading、NLI/LLM verifier，而不破坏整体架构。
-4. **避免 chatroom-style agent instability**：agents 不互相聊天，而是读写结构化 memory。
+1. **Inspectable:** every step can be opened as JSON, JSONL, or Markdown.
+2. **Reproducible:** the deterministic fallback pipeline can be rerun without API keys.
+3. **Extensible:** retrieval, source downloading, citation parsing, NLI verification, or LLM verification can be replaced without changing the architecture.
+4. **Stable:** agents exchange structured state instead of loosely chatting with each other.
 
 ### 3.2 Audit Agents
 
-当前系统包含 10 个 agent：
+The current system includes 10 agents:
 
-| Agent | 作用 |
+| Agent | Role |
 |---|---|
-| Claim Extraction Agent | 从报告中抽取可审计 claims |
-| Source Reliability Agent | 评估来源权威性、新鲜度、可访问性、独立性、相关性 |
-| Evidence Faithfulness Agent | 检查 claim 是否被 source evidence 支持 |
-| Reasoning Validity Agent | 检查推理是否存在 gap、causal leap、unsupported forecast |
-| Question Alignment Agent | 检查报告是否回答原问题 |
-| Completeness & Balance Agent | 检查风险、不确定性、反证和 required dimensions |
-| Traceability Agent | 构建 Question -> Claim -> Evidence -> Source trace path |
-| Failure Diagnoser Agent | 把检查结果转化为结构化 failures |
-| Repair Planner Agent | 把 failures 映射为 repair actions |
-| Reliability Scorer Agent | 计算六个维度分数和总分 |
+| Claim Extraction Agent | Extracts auditable claims from the report |
+| Source Reliability Agent | Scores source authority, freshness, accessibility, independence, and relevance |
+| Evidence Faithfulness Agent | Checks whether claims are supported by retrieved source evidence |
+| Reasoning Validity Agent | Detects reasoning gaps, causal leaps, weak inference, and unsupported forecasts |
+| Question Alignment Agent | Checks whether the report answers the original question |
+| Completeness & Balance Agent | Checks required dimensions, risks, uncertainty, and counterevidence |
+| Traceability Agent | Builds question -> claim -> evidence -> source trace paths |
+| Failure Diagnoser Agent | Converts checks into structured failures |
+| Repair Planner Agent | Maps failures to concrete repair actions |
+| Reliability Scorer Agent | Computes dimension scores and the overall reliability score |
 
-### 3.3 六个可靠性维度
+### 3.3 Six Reliability Dimensions
 
-系统从六个维度评价研究报告：
+The evaluator scores six dimensions:
 
-| 维度 | 核心问题 | 权重 |
+| Dimension | Core Question | Weight |
 |---|---|---:|
-| Source Reliability | 来源本身是否可信？ | 15% |
-| Evidence Faithfulness | 报告 claim 是否忠实于证据？ | 25% |
-| Reasoning Validity | 推理是否有效连接证据与结论？ | 20% |
-| Question Alignment | 报告是否回答了原问题？ | 15% |
-| Completeness & Balance | 报告是否完整、平衡，并处理风险和反证？ | 15% |
-| Traceability & Transparency | 主要 claim 是否能追溯到证据和来源？ | 10% |
+| Source Reliability | Are the sources credible, independent, accessible, fresh, and relevant? | 15% |
+| Evidence Faithfulness | Are the report's claims faithful to the supporting evidence? | 25% |
+| Reasoning Validity | Does the reasoning validly connect evidence to conclusions? | 20% |
+| Question Alignment | Does the report answer the original question? | 15% |
+| Completeness & Balance | Does the report cover required dimensions, risks, uncertainty, and counterevidence? | 15% |
+| Traceability & Transparency | Can major claims be traced to evidence and sources? | 10% |
 
-### 3.4 Failure Taxonomy 与 Repair Planning
+### 3.4 Failure Taxonomy And Repair Planning
 
-系统不仅输出分数，还输出 failure taxonomy。例如：
+The system emits structured failures such as:
 
 - `unsupported_claim`
 - `overclaiming`
+- `semantic_distortion`
+- `citation_mismatch`
 - `reasoning_gap`
 - `causal_leap`
 - `unsupported_forecast`
@@ -143,94 +132,74 @@ Original Question -> Report -> Claims -> Evidence -> Sources -> Reasoning -> Fai
 - `missing_uncertainty`
 - `missing_counterevidence`
 - `missing_traceability`
-- `unclear_confidence`
 - `low_quality_source`
 - `stale_source`
 
-这些 failures 会被映射到 repair actions：
+Failures are mapped to repair actions:
 
-| Failure | Repair Action |
-|---|---|
-| unsupported_claim | remove_claim / retrieve_more_evidence |
-| overclaiming | soften_claim |
-| citation_mismatch | replace_citation |
-| semantic_distortion | rewrite_reasoning |
-| missing_risk | add_limitation |
-| missing_counterevidence | add_counterargument |
-| question_misalignment | narrow_scope |
-| missing_traceability | add_citation / mark_for_human_review |
+- remove claim
+- soften claim
+- add citation
+- replace citation
+- add limitation
+- retrieve more evidence
+- add counterargument
+- rewrite reasoning
+- narrow scope
+- mark for human review
 
-这是项目的一个关键优势：它不是只评价报告，而是给出下一步如何修复报告的结构化建议。
+This is a key advantage of the project: it does not only judge a report; it provides a structured path for improving it.
 
-## 4. 实验设置
+## 4. Experimental Setup
 
-### 4.1 AI 报告数据
+### 4.1 AI-Generated Reports
 
-我们使用公开的 DeepResearch Bench generated reports：
+The project was tested on public reports from `muset-ai/DeepResearch-Bench-Dataset`:
 
-- 100 个 research tasks
-- 4 个系统
-  - OpenAI Deep Research
-  - Gemini 2.5 Pro Deep Research
-  - Perplexity Research
-  - Grok Deeper Search
-- 总计 400 份 AI-generated deep research reports
+- 100 research tasks
+- 4 report-generating systems
+- OpenAI Deep Research
+- Gemini 2.5 Pro Deep Research
+- Perplexity Research
+- Grok Deeper Search
+- 400 AI-generated deep research reports in total
 
-这些报告不是传统 academic paper。它们更接近：
+These reports are not traditional empirical academic papers. They are closer to research briefings, policy reports, market analyses, technical explainers, literature syntheses, comparisons, trend forecasts, and decision-support reports.
 
-- 调研报告
-- 市场分析报告
-- 政策/技术分析
-- 文献整理
-- 横向比较
-- 趋势预测
-- 决策支持型 synthesis report
+### 4.2 Topic-Matched Human Baselines
 
-因此，本项目避免用普通 empirical academic paper 做直接 baseline。
+To calibrate the scoring scale, the project also builds 100 topic-matched human-written baselines.
 
-### 4.2 Human-Written Baselines
+For each task, the script:
 
-为了校准分数，我们进一步构建了 100 个 topic-matched human-written baselines。
+1. Aggregates URLs cited by the four AI reports.
+2. Ranks candidates by source quality.
+3. Prioritizes academic, government, international-organization, research-institute, and major institutional sources.
+4. Skips unsuitable links such as social media, Reddit, YouTube, images, tables, archives, or compressed files.
+5. Downloads the first accessible human-written article or report.
+6. Audits that human baseline with the same original task prompt and the same pipeline.
 
-方法：
+These human baselines are not perfect gold standards. They are automatically selected topic-matched calibration references. Their role is to show whether AI report scores sit in a plausible range, not to provide final human-labeled ground truth.
 
-1. 对每个 task，聚合四个 AI reports 中引用的 URL。
-2. 对 URL 按来源质量排序，优先选择：
-   - World Bank
-   - OECD
-   - IMF
-   - WHO
-   - UN
-   - Europa
-   - government / university domains
-   - think tanks
-   - public research organizations
-3. 跳过明显不适合作为 human report 的链接，例如 social media、Reddit、YouTube、图片、表格或压缩文件。
-4. 自动下载第一个可访问的候选 human-written page。
-5. 使用同一个 original task prompt 对 human baseline 运行相同 audit pipeline。
+### 4.3 No-LLM Reproducibility
 
-这不是完美 gold standard。它是自动构建的 topic-matched calibration baseline。它的作用是帮助判断 AI reports 的分数是否处于合理区间，而不是提供最终人工标准答案。
+All reported experiments use the no-LLM fallback pipeline:
 
-### 4.3 No-LLM Fallback
+- sentence and heuristic claim extraction
+- TF-IDF retrieval
+- lexical evidence checks
+- rule-based reasoning and failure diagnosis
+- deterministic scoring
 
-所有实验使用 no-LLM fallback pipeline：
+This means GitHub users can reproduce the pipeline without configuring an API key.
 
-- claim extraction: rule-based sentence filtering
-- evidence retrieval: TF-IDF
-- source reliability: metadata + source-type heuristics
-- evidence support: lexical overlap + strong-language detection
-- reasoning validity: rule-based failure detection
-- scoring: severity penalties + dimension normalization
+## 5. Results
 
-这保证了任何 GitHub 用户都可以不配置 API key 直接复现。
-
-## 5. 结果
-
-## 图 2：批量结果
+## Figure 2: Batch Reliability Results
 
 ![Batch Reliability Results](figures/batch_reliability_results.svg)
 
-### 5.1 模型平均分
+### 5.1 Average Overall Scores
 
 | Group | Mean Overall Score |
 |---|---:|
@@ -240,159 +209,78 @@ Original Question -> Report -> Claims -> Evidence -> Sources -> Reasoning -> Fai
 | Perplexity Research reports | 78.46 |
 | Gemini DeepResearch reports | 74.95 |
 
-### 5.2 分维度均值
+### 5.2 Human Baseline Calibration
 
-| Model | Source | Evidence | Reasoning | Alignment | Completeness | Traceability |
-|---|---:|---:|---:|---:|---:|---:|
-| Gemini | 71.84 | 69.76 | 75.19 | 66.00 | 91.04 | 81.42 |
-| Grok | 71.92 | 86.07 | 95.28 | 66.00 | 84.64 | 88.80 |
-| OpenAI | 71.92 | 76.14 | 86.45 | 66.00 | 89.20 | 83.40 |
-| Perplexity | 72.00 | 75.08 | 88.65 | 66.64 | 84.16 | 85.39 |
+Across task-aligned comparisons:
 
-### 5.3 Human Baseline 对齐比较
+- AI reports mean score: 78.75
+- Human baselines mean score: 84.73
+- Human minus AI mean gap: +5.98
 
-自动 human baselines 与四个 AI 系统按 task 对齐比较：
+This result is directionally plausible: automatically selected human-written synthesis sources score higher on average, while AI-generated reports show more evidence, traceability, and reasoning failures. At the same time, some AI reports approach the human-baseline range, especially shorter and more focused reports.
 
-| Model | AI Mean | Human Mean | Human - AI Mean |
-|---|---:|---:|---:|
-| Gemini | 74.95 | 84.73 | +9.78 |
-| Grok | 82.84 | 84.73 | +1.89 |
-| OpenAI | 78.73 | 84.73 | +6.00 |
-| Perplexity | 78.46 | 84.73 | +6.27 |
+## 6. Interpretation
 
-整体来看：
+### 6.1 Why Grok Scores Higher
 
-- AI reports 平均分：78.75
-- Human baselines 平均分：84.73
-- Human - AI 平均差值：+5.98
+Grok reports are shorter and contain fewer extracted claims on average. Short reports create fewer opportunities for unsupported claims, reasoning gaps, and missing traceability. This can produce higher scores.
 
-这个结果与直觉一致：自动选择的人写 synthesis sources 平均更可靠，但 AI systems 中也有部分报告接近 human baseline，尤其是短而集中的报告。
+The system mitigates this with required-dimension coverage checks. If a short report omits dimensions required by the original question, it is penalized under question alignment and completeness/source coverage. Even so, score interpretation should consider claim count, failure count, and required-dimension coverage together.
 
-## 6. 结果解读
+### 6.2 Why Human Baselines Are Not Perfect Scores
 
-### 6.1 为什么 Grok 分数较高？
+Human-written sources are not always written as direct answers to the benchmark prompts. They may be policy pages, institutional reports, academic explainers, or research articles on the same topic.
 
-Grok 的平均 claim 数显著更少，报告更短、更集中。短报告触发 unsupported claim 和 reasoning gap 的机会更少，因此更容易获得高分。
+As a result, a human baseline may have strong source quality and stable reasoning, but still fail to cover every required dimension of the original prompt. The human baseline should therefore be interpreted as a calibration reference, not an absolute gold answer.
 
-系统已经加入 required-dimension coverage 来缓解“少说少错”的问题。如果短报告漏掉原始问题要求的关键维度，会在 question alignment 和 completeness/source coverage 上被扣分。
+### 6.3 What The Current Pipeline Detects Well
 
-但这仍然是一个重要限制：更短的报告可能因为 claim-level failure 少而得分偏高。因此分数需要结合 claim count、failure count 和 required-dimension coverage 一起解释。
+The current pipeline is most sensitive to:
 
-### 6.2 Human Baselines 为什么不是 100 分？
+- unsupported or weakly supported claims
+- overconfident wording
+- reasoning that depends on unsupported evidence
+- missing uncertainty and counterevidence
+- incomplete answers to multi-part prompts
+- missing traceability between claims and source material
+- low-quality or non-independent sources
 
-human-written sources 不是针对原始 task prompt 写的完整答案。它们往往是同主题的报告、政策文章、机构页面或 research explainer。
+### 6.4 Current Limitations
 
-因此，human baseline 可能：
+Important limitations remain:
 
-- 来源质量很高；
-- 推理和证据更稳定；
-- 但不完整覆盖原始 prompt 的所有 required dimensions；
-- 或者不是一篇完整 market-size report。
+- The public benchmark reports include citation markers, but not always full downloaded source documents.
+- The fallback evidence check is lexical and may miss paraphrased support or tabular evidence.
+- Source reliability is based on available local metadata unless full source metadata is collected.
+- Automatic human baselines are useful for calibration but are not manually verified gold labels.
+- Short reports can still benefit from having fewer auditable claims, even with coverage penalties.
 
-所以 human baseline 不应该被理解为绝对 gold answer，而应该被理解为 calibration reference。
+## 7. Why This Project Is Useful
 
-### 6.3 当前系统最擅长发现什么？
+The main contribution is not a new report generator. It is a transparent audit layer for research reports.
 
-当前 pipeline 对以下问题比较敏感：
+The project is useful because it provides:
 
-- claim 是否缺少证据支持；
-- 报告是否用强语言 overclaim；
-- 推理是否因为 unsupported evidence 而不成立；
-- 报告是否缺少 traceability path；
-- source 是否只是 citation index，而非独立来源；
-- 报告是否覆盖原始问题中的 required dimensions；
-- 是否缺少 risk、uncertainty、counterevidence。
+- a reproducible no-API baseline
+- structured subagent architecture
+- persistent shared audit memory
+- claim-level evidence inspection
+- dimension-level reliability scoring
+- failure taxonomy
+- repair planning
+- batch evaluation over public AI-generated reports
+- topic-matched human-baseline calibration
 
-## 7. 项目优势
+For GitHub users, this means the repository is immediately runnable, inspectable, and extensible. It can be used as a research prototype, an evaluation harness, or a starting point for more advanced source-grounded report auditing.
 
-### 7.1 可审计，而不是黑箱评分
+## 8. Next Steps
 
-很多 benchmark 只给出最终分数。本项目保留每一步中间结果。用户可以打开 `claims.jsonl`、`evidence_checks.jsonl`、`failures.jsonl` 检查每一个扣分原因。
+High-value future work:
 
-### 7.2 可运行，不依赖 API key
-
-项目默认 no-LLM fallback 可直接运行。用户 clone 后可以马上跑 demo、跑 DeepResearch Bench importer、跑 batch summary。
-
-### 7.3 可修复
-
-系统输出 repair plan。它能告诉用户某个 failure 应该通过删除 claim、软化 claim、补充 citation、添加 counterargument、重写 reasoning 或人工复核来处理。
-
-### 7.4 支持 human-baseline calibration
-
-项目不仅比较 AI systems，还可以构建 human-written baselines。这使得分数不只是 AI 之间的相对排名，而可以和人写 synthesis/report 做初步校准。
-
-### 7.5 架构易扩展
-
-未来可以替换或增强：
-
-- source downloader
-- PDF parser
-- semantic retrieval
-- NLI-based entailment checker
-- LLM judge
-- expert rubric evaluator
-- human annotation workflow
-
-现有 Shared Audit Memory 不需要改变。
-
-## 8. 当前限制
-
-当前版本仍然有明确限制：
-
-1. **DeepResearch Bench 的 report 文件没有完整 source documents。**  
-   目前 importer 主要生成 citation index 和 reference URL manifest。严肃 evidence-faithfulness 审计需要进一步下载和解析真实引用源。
-
-2. **fallback evidence check 仍然偏词面。**  
-   TF-IDF 和 lexical overlap 无法完全判断改写、隐含支持、表格证据或复杂因果关系。
-
-3. **automatic human baselines 不是人工 gold standard。**  
-   它们是 topic-matched calibration references，需要人工筛选后才能用于正式论文级 benchmark。
-
-4. **短报告仍可能有优势。**  
-   虽然加入了 required-dimension coverage，但短报告少触发 claim-level failures 的结构性优势仍需继续校准。
-
-5. **当前 source reliability 规则较简单。**  
-   未来应加入 URL 可访问性、机构类型识别、PDF metadata、发布日期解析、source independence clustering。
-
-## 9. 下一步
-
-优先级最高的下一步：
-
-1. **真实引用源下载与解析。**  
-   使用 `reference_urls.txt` 下载网页/PDF，形成独立 source corpus。
-
-2. **Claim-to-citation linking。**  
-   明确每个 claim 对应哪些 citation，而不是只做 report-level retrieval。
-
-3. **Semantic entailment verification。**  
-   引入 NLI 或 LLM verifier 判断 source 是否 entail claim。
-
-4. **Human baseline manual review。**  
-   对 100 个自动 human baselines 标注质量等级：
-   - full report
-   - synthesis article
-   - data page
-   - weak match
-   - invalid
-
-5. **更精细的 dashboard。**  
-   展示 model-level、task-level、dimension-level、failure-type-level 的交互式分析。
-
-## 10. 结论
-
-Research Reliability Evaluator 的核心贡献不是生成更好的报告，而是提供一个可审计的可靠性检查层。
-
-它把研究报告拆解为：
-
-```text
-question -> required dimensions -> claims -> evidence -> sources -> reasoning -> failures -> repairs -> score
-```
-
-并把每一步保存成可检查 artifacts。
-
-在 400 份 AI-generated DeepResearch Bench reports 和 100 个自动 human-written baselines 上的初步结果显示，人写的 topic-matched synthesis sources 平均分更高，而 AI reports 的主要问题集中在 evidence support、reasoning gaps、traceability 和 source independence 上。
-
-因此，本项目的 GitHub 定位可以概括为：
-
-> An inspectable, repair-oriented reliability audit layer for AI-generated research reports.
-
+- Download and parse full cited source documents for every benchmark case.
+- Add stronger citation-to-claim alignment.
+- Add semantic entailment or NLI-based evidence verification.
+- Add PDF and table-aware source parsing.
+- Add human review workflows for high-severity failures.
+- Calibrate scoring weights with manually labeled reliability judgments.
+- Compare deterministic fallback results with LLM-assisted audit results.
